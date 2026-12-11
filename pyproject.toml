@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iommu-domain-dma-ownership-validator"
+version = "0.1.0"
+description = "Deterministic validator for IOMMU DMA ownership during VM migration, passthrough reset, retry, and memory reclaim races."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task Workspace" }]
+dependencies = []
+
+[project.scripts]
+iommu-dma-ownership-validator = "iommu_domain_dma_ownership_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["iommu_domain_dma_ownership_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
